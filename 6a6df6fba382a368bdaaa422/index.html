@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PackWise — Smart Travel Packing Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="aurora"></div>
+
+  <header class="site-header">
+    <div class="brand">
+      <span class="logo">🎒</span>
+      <div>
+        <h1>PackWise</h1>
+        <p class="tagline">Pack smarter for wherever you're going</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input form -->
+    <section class="card form-card" id="formCard">
+      <h2 class="section-title">Plan your trip</h2>
+      <p class="section-sub">Tell us about your destination and we'll check the weather and build your packing list.</p>
+
+      <form id="tripForm" autocomplete="off">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nationality">Passport nationality</label>
+            <select id="nationality" name="nationality">
+              <option value="">— Select your passport country —</option>
+            </select>
+            <p class="field-help">Used to look up your home power plug &amp; suggest visa requirements for your destination.</p>
+          </div>
+          <div class="field">
+            <label for="city">Destination city</label>
+            <input type="text" id="city" name="city" placeholder="e.g. Tokyo, Paris, Cape Town" required />
+            <ul id="citySuggestions" class="suggestions" hidden></ul>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="days">Trip length (days)</label>
+            <input type="number" id="days" name="days" min="1" max="30" value="7" required />
+          </div>
+          <div class="field">
+            <label for="purpose">Trip purpose</label>
+            <select id="purpose" name="purpose">
+              <option value="leisure">Leisure / Vacation</option>
+              <option value="business">Business</option>
+              <option value="adventure">Adventure / Outdoor</option>
+              <option value="beach">Beach / Resort</option>
+              <option value="family">Family Visit</option>
+              <option value="backpacking">Backpacking</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="activities">Planned activities <span class="hint">(comma-separated)</span></label>
+          <input type="text" id="activities" name="activities" placeholder="e.g. hiking, photography, snorkeling, museums, nightlife" />
+          <p class="field-help">Try anything you'd say in your own words — yoga, surfing, shopping, concerts, golf, camping, temples, kayaking and more are all recognized.</p>
+        </div>
+
+        <button type="submit" class="btn-primary" id="submitBtn">
+          <span class="btn-label">Get weather &amp; packing list</span>
+          <span class="spinner" hidden></span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Results -->
+    <section id="results" hidden>
+      <div class="card weather-card" id="weatherCard">
+        <div class="weather-head">
+          <div>
+            <h2 class="location" id="locationName">—</h2>
+            <p class="trip-meta" id="tripMeta">—</p>
+          </div>
+          <div class="weather-now" id="weatherNow">
+            <div class="wn-temp" id="wnTemp">—</div>
+            <div class="wn-icon" id="wnIcon">⏳</div>
+            <div class="wn-desc" id="wnDesc">Loading weather…</div>
+          </div>
+        </div>
+
+        <div class="weather-stats" id="weatherStats"></div>
+
+        <div class="forecast" id="forecast"></div>
+
+        <p class="weather-source">
+          Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> · CC-BY 4.0
+        </p>
+      </div>
+
+      <div class="card travel-info-card" id="travelInfoCard" hidden>
+        <h2 class="section-title">Travel info</h2>
+        <p class="section-sub">Power, plugs and visa pointers for your trip.</p>
+        <div class="travel-info-grid">
+          <div class="travel-block" id="powerInfo">
+            <h3>🔌 Power &amp; adapters</h3>
+            <div class="travel-content" id="powerInfoContent">—</div>
+          </div>
+          <div class="travel-block" id="visaInfo">
+            <h3>🛂 Visa &amp; documents</h3>
+            <div class="travel-content" id="visaInfoContent">—</div>
+          </div>
+        </div>
+        <p class="travel-disclaimer">Visa rules change often and depend on your actual passport nationality — always confirm with the destination's official embassy or immigration site before booking.</p>
+      </div>
+
+      <div class="card packing-card" id="packingCard">
+        <div class="packing-head">
+          <div>
+            <h2 class="section-title">Your packing list</h2>
+            <p class="section-sub" id="packingSummary">—</p>
+          </div>
+          <div class="share-bar no-print">
+            <button type="button" class="btn-share" id="btnCopy" title="Copy as text">📋 Copy</button>
+            <button type="button" class="btn-share" id="btnShare" title="Get a shareable link">🔗 Share</button>
+            <button type="button" class="btn-share" id="btnPrint" title="Print or save as PDF">🖨️ Print</button>
+          </div>
+        </div>
+        <div class="packing-groups" id="packingGroups"></div>
+      </div>
+    </section>
+
+    <div class="card error-card" id="errorCard" hidden>
+      <p id="errorMessage">Something went wrong.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>Weather by Open-Meteo · PackWise is a demo travel planner</p>
+  </footer>
+
+  <script src="script.js?v=nationality-20260802"></script>
+</body>
+</html>
